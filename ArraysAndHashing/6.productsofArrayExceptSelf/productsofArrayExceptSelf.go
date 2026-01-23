@@ -43,21 +43,18 @@ fmt.Println(answer)
 
 
 func productExceptSelf(nums []int) []int {
-	result:= []int{}
-	if len(nums) ==0{
-		return result
-	}
-	multiply:= 1
-	for i:= range nums{
-		multiply= nums[i]* multiply
-		/*for j:= range nums{
-			if j != i{
-				
-			}	
-		}*/
-		result = append(result, multiply)
-		multiply = 1
-	}
+	result := []int{}
+	for i := range nums {
+		copyArr := make([]int, len(nums))
+		copy(copyArr, nums)
+		copyArr = append(copyArr[:i], copyArr[i+1:]...)
+		for k := range copyArr[:len(copyArr)-1] {
+			times := copyArr[k]*copyArr[k + 1]
+			copyArr[k+1] = times
+		}
+		 final := copyArr[len(copyArr)-1]  
+    	 result = append(result, final)
 
+	}
 	return result
 }
