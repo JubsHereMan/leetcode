@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"sort"
 )
 
 func main() {
@@ -12,25 +11,27 @@ func main() {
 }
 
 func longestConsecutive(nums []int) int {
-	sort.Slice(nums, func(i, j int) bool {
-    	return  nums[j] > nums[i]
-		})
-		sequenceCounter:= 0
-		//maxsequence:=0
-		nextNum:= 0
-		numsequence:= []int{}
-		for i:= range nums{
-			if sequenceCounter == 0{
-				numsequence = append(numsequence,nums[i] )
-				sequenceCounter++ 
-				nextNum= numsequence[i]+1
-			}else{
-				if nums[i] ==nextNum{
-					numsequence = append(numsequence,nums[i] )
-					sequenceCounter++ 
-					nextNum++
-				}
+	if len(nums) == 0{
+		return 0
+	}
+
+	set := make(map[int]bool)
+	for _,n:= range nums{
+		set[n]=true
+	}
+	longest:= 0
+	for n:= range set{
+		if !set[n-1]{
+			streak:=1
+			curr:= n
+			for set [curr+1]{
+				curr++
+				streak++
+			}
+			if streak > longest{
+				longest= streak
 			}
 		}
-		return sequenceCounter
+	}
+	return longest
 	}
