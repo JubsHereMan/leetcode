@@ -12,22 +12,21 @@ func main() {
 }
 
 func isPalindrome(s string) bool {
- 	remove:= []string{"?","!",",","."," ","'",":"}
-	s= strings.ToLower(s)
-	for _,r:= range remove{
-		s = strings.ReplaceAll(s,r,"")
+	s = strings.ToLower(s)
+	var chars []rune
+	for _, r := range s {
+		if unicode.IsLetter(r) || unicode.IsNumber(r) {
+			chars = append(chars, r)
+		}
 	}
-	sr:= []rune(s)
-	
-	var r []rune
-	
-	for i:= len(sr)-1; i >= 0; i--{
-		r= append (r, sr[i])
-	}
-	
-	tostr:= string(r)
-	if s != tostr{
-		return false
+
+	i, j := 0, len(chars)-1
+	for i < j {
+		if chars[i] != chars[j] {
+			return false
+		}
+		i++
+		j--
 	}
 	return true
 }
